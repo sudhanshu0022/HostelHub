@@ -39,8 +39,13 @@ app.use((req, res, next) => {
 })
 
 // CORS setup - configure to accept local frontend port 5173
+let allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:5173'
+if (allowedOrigin.endsWith('/')) {
+  allowedOrigin = allowedOrigin.slice(0, -1)
+}
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  origin: allowedOrigin,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
 }))

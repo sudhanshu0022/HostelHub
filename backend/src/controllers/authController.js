@@ -318,10 +318,11 @@ export const refreshAccessToken = asyncHandler(async (req, res, next) => {
 
 // Helper to set HTTP-only cookie
 const setRefreshTokenCookie = (res, token) => {
+  const isProduction = process.env.NODE_ENV === 'production'
   res.cookie('refreshToken', token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    secure: isProduction,
+    sameSite: isProduction ? 'none' : 'lax', // 'none' allows cross-site transfer over https
     maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
   })
 }
